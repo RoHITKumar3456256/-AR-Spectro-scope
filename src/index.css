@@ -1,0 +1,478 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand-purple: #7C3AED;
+  --color-brand-blue: #3B82F6;
+  --color-brand-cyan: #06B6D4;
+  --color-brand-indigo: #6366f1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Base custom classes - Beautiful White Theme */
+body {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom premium elements matching user specifications */
+.bg-primary-dark {
+  background-color: #F8FAFC !important;
+}
+
+.bg-secondary-dark {
+  background-color: #FFFFFF !important;
+}
+
+.text-secondary-gray {
+  color: #334155 !important;
+}
+
+.text-muted-gray {
+  color: #64748B !important;
+}
+
+.custom-gradient-accent {
+  background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 50%, #06B6D4 100%);
+}
+
+.border-opacity-premium {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.glass-card-premium {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+}
+
+/* Premium dot grid pattern overlay */
+.dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Glassmorphism containers with subtle violet reflection */
+.glass-card {
+  background: rgba(255, 255, 255, 0.855);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  border-radius: 24px;
+}
+
+.glass-card-interactive {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 12px 40px -10px rgba(124, 58, 237, 0.1);
+}
+
+/* Neon Glow buttons */
+.neon-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-glow-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.neon-glow-btn:hover::after {
+  opacity: 1;
+}
+
+/* Glow effects */
+.glow-blur-purple {
+  filter: blur(130px);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.glow-blur-blue {
+  filter: blur(130px);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* =========================================
+   LIGHT MODE OVERRIDES FOR EXISTING DARK MODE
+   ========================================= */
+
+/* Main wrapping backgrounds */
+#main-landing {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+/* Clean slate navigation bar */
+#navbar {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Core headers and typographic content labels */
+#main-landing .text-white {
+  color: #0f172a !important;
+}
+
+#main-landing .text-gray-400 {
+  color: #334155 !important;
+}
+
+#main-landing .text-gray-300 {
+  color: #1e293b !important;
+}
+
+#main-landing .text-gray-500 {
+  color: #64748b !important;
+}
+
+#main-landing .text-purple-200 {
+  color: #6d28d9 !important;
+}
+
+#main-landing .text-purple-300 {
+  color: #7c3aed !important;
+}
+
+#main-landing .text-blue-200 {
+  color: #1d4ed8 !important;
+}
+
+#main-landing .text-blue-100 {
+  color: #1e40af !important;
+}
+
+/* Avoid overriding text-white inside actions or filled-background tags */
+#main-landing .bg-gradient-to-r,
+#main-landing .bg-gradient-to-r *,
+#main-landing button.bg-gradient-to-r *,
+#main-landing a.bg-gradient-to-r *,
+#main-landing .bg-brand-blue,
+#main-landing .bg-brand-blue *,
+#main-landing .bg-purple-600,
+#main-landing .bg-purple-600 *,
+#main-landing .text-transparent {
+  color: inherit !important;
+}
+
+#main-landing .bg-gradient-to-r .text-white,
+#main-landing button.bg-gradient-to-r .text-white,
+#main-landing a.bg-gradient-to-r .text-white,
+#main-landing .bg-gradient-to-r span,
+#main-landing button.bg-gradient-to-r span,
+#main-landing a.bg-gradient-to-r span,
+#main-landing .bg-brand-blue span {
+  color: #ffffff !important;
+}
+
+/* Background panel colors mapping to beautiful white/light panels */
+#main-landing [id^="panel-"],
+#main-landing #input-card,
+#main-landing #output-sandbox-card,
+#main-landing #integration-log,
+#main-landing [id^="timeline-step-card-"],
+#main-landing [id^="benefit-card-"],
+#main-landing [id^="logo-item-"],
+#main-landing [id^="faq-item-card-"],
+#main-landing [id^="pricing-card-"],
+#main-landing [id^="testimonial-card-"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Textareas & Inputs inside sandbox */
+#main-landing textarea,
+#main-landing input[type="text"],
+#main-landing input[type="email"],
+#main-landing select {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+#main-landing textarea::placeholder,
+#main-landing input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Inner block segments (e.g. Chat scrollable blocks, checklist holders) */
+#main-landing #chat-scroller {
+  background-color: #f8fafc !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+#main-landing #summary-inner,
+#main-landing #decisions-holder,
+#main-landing #tasks-holder,
+#main-landing [id^="sandbox-task-row-"] {
+  background-color: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Chat bubble overrides */
+#main-landing [id^="qa-chat-q"],
+#main-landing [id^="query-block-"] {
+  color: #1e293b !important;
+}
+#main-landing [id^="qa-chat-q"] p,
+#main-landing [id^="query-block-"] .bg-white\/\[0\.05\] {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+#main-landing [id^="qa-chat-a"],
+#main-landing [id^="answer-block-"] {
+  color: #1e3a8a !important;
+}
+
+#main-landing [id^="qa-chat-a"] p,
+#main-landing [id^="answer-block-"] .bg-brand-blue\/10 {
+  background-color: #eff6ff !important;
+  color: #1e40af !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Overwrite background colors of specific segments to premium secondary light mode colors */
+#main-landing #trusted-by-section {
+  background-color: #f1f5f9 !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+#main-landing #integrations {
+  background-color: #f8fafc !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+#main-landing [id^="integration-badge-"] {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+  color: #334155 !important;
+}
+
+#main-landing #how-it-works,
+#main-landing #features,
+#main-landing #benefits {
+  background-color: transparent !important;
+  border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Final CTA Card */
+#main-landing #final-cta-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border-color: #bfdbfe !important;
+  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.05) !important;
+}
+
+#main-landing #final-cta-card * {
+  color: #0f172a !important;
+}
+
+#main-landing #final-cta-card span {
+  color: #1d4ed8 !important;
+  background-color: rgba(59, 130, 246, 0.08) !important;
+  border-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+#main-landing #final-cta-card input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+#main-landing #final-cta-card button {
+  background: linear-gradient(to right, #7c3aed, #3b82f6) !important;
+  color: #ffffff !important;
+}
+
+/* Overwrite the modal windows to render beautifully in Light Mode */
+[id^="modal-"][id$="-sheet"],
+#modal-demo-sheet,
+#modal-login-sheet,
+#modal-register-sheet,
+#modal-feature-sheet {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1) !important;
+}
+
+[id^="modal-"] .text-white,
+#modal-feature-interactive .text-white,
+#modal-feature-sheet .text-white {
+  color: #0f172a !important;
+}
+
+[id^="modal-"] .text-gray-400,
+#modal-feature-interactive .text-gray-400,
+#modal-feature-sheet .text-gray-400 {
+  color: #475569 !important;
+}
+
+[id^="modal-"] textarea,
+[id^="modal-"] input,
+[id^="modal-"] select,
+#modal-feature-sheet textarea,
+#modal-feature-sheet input,
+#modal-feature-sheet select {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Keep solid buttons inside modals clear white texts */
+[id^="modal-"] button.bg-gradient-to-r,
+#modal-feature-interactive button.bg-gradient-to-r,
+#modal-feature-sheet button.bg-gradient-to-r,
+[id^="modal-"] button.bg-brand-blue,
+#modal-feature-interactive button.bg-brand-blue,
+#modal-feature-sheet button.bg-brand-blue {
+  color: #ffffff !important;
+}
+
+/* Align Hero Dashboard Mockup element outer wrapper */
+#hero-dashboard-mockup {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.05) !important;
+}
+
+#mockup-url-bar {
+  color: #94a3b8 !important;
+}
+
+/* --- Added comprehensive Light Mode visual uniform overrides --- */
+
+/* Sandbox Wrapper Light Theme */
+#main-landing #sandbox-wrapper {
+  background-color: #f1f5f9 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* API Fallback alert banner */
+#main-landing #api-fallback-alert {
+  background-color: #f5f3ff !important;
+  border: 1px solid rgba(124, 58, 237, 0.2) !important;
+  color: #6d28d9 !important;
+}
+#main-landing #api-fallback-alert * {
+  color: #6d28d9 !important;
+}
+#main-landing #api-fallback-alert p {
+  color: #4c1d95 !important;
+}
+
+/* Footer Light Theme refinement */
+#main-footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: #1e293b !important;
+}
+#main-footer * {
+  color: #334155 !important;
+}
+#main-footer .text-white,
+#main-footer #footer-logo-text,
+#main-footer #footer-logo-text span {
+  color: #0f172a !important;
+}
+
+/* Overriding inner components and containers inside any modals to match light Mode */
+[id^="modal-"] div[class*="bg-[#"],
+[id^="modal-"] div[class*="bg-white/"],
+[id^="modal-"] div[class*="bg-black/"],
+[id^="modal-"] label[class*="bg-black/"],
+#modal-feature-sheet div[class*="bg-[#"],
+#modal-feature-sheet div[class*="bg-white/"],
+#modal-feature-sheet div[class*="bg-black/"],
+#modal-feature-sheet label[class*="bg-black/"] {
+  background-color: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[id^="modal-"] div[class*="bg-[#"] *,
+[id^="modal-"] div[class*="bg-white/"] *,
+[id^="modal-"] div[class*="bg-black/"] *,
+[id^="modal-"] label[class*="bg-black/"] *,
+#modal-feature-sheet div[class*="bg-[#"] *,
+#modal-feature-sheet div[class*="bg-white/"] *,
+#modal-feature-sheet div[class*="bg-black/"] *,
+#modal-feature-sheet label[class*="bg-black/"] * {
+  color: #0f172a !important;
+}
+
+/* Video/Tour Workspace modal elements */
+#modal-video-workspace {
+  background-color: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+#modal-video-workspace p,
+#modal-video-workspace span {
+  color: #1e293b !important;
+}
+
+/* Green/emerald accents contrast enhancements */
+[id^="modal-"] .text-emerald-400,
+#modal-feature-sheet .text-emerald-400 {
+  color: #059669 !important; /* Higher contrast emerald color for readable text */
+}
+
+/* Blue context contrast enhancements */
+[id^="modal-"] .text-blue-400,
+#modal-feature-sheet .text-blue-400 {
+  color: #2563eb !important;
+}
+
+/* Purple details contrast enhancements */
+[id^="modal-"] .text-purple-300,
+#modal-feature-sheet .text-purple-300,
+[id^="modal-"] .text-purple-400,
+#modal-feature-sheet .text-purple-400 {
+  color: #7c3aed !important;
+}
+
+[id^="modal-"] select {
+  background-color: #ffffff !important;
+  color: #0c0a09 !important;
+}

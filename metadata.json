@@ -1,0 +1,6 @@
+{
+  "name": "MeetFlow",
+  "description": "MeetFlow is a modern AI meeting workspace that automatically transforms video transcripts, audio files, and text conversations into high-fidelity summaries, structured timeline matrices, and collaborative databases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
