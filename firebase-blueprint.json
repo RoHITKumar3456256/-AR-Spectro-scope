@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "UserIntegration": {
+      "title": "User Integration Configurations",
+      "description": "Integration configurations specified by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "integrations": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "integrations", "updatedAt"]
+    },
+    "GmailLog": {
+      "title": "Gmail Log Summary",
+      "description": "Historical record of the email messages triggered by the workspace engine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "logs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "logs", "updatedAt"]
+    },
+    "AppState": {
+      "title": "User Application State",
+      "description": "The workspace runtime values, including custom decisions history, daily checklists, action items, and blocker logs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "decisionsHistory": { "type": "array" },
+        "actionTaskItems": { "type": "array" },
+        "dailyChecklist": { "type": "array" },
+        "dailyBlockers": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/config/integrations": {
+      "schema": "UserIntegration",
+      "description": "Isolated configurations for integrations."
+    },
+    "/users/{userId}/config/gmailLogs": {
+      "schema": "GmailLog",
+      "description": "Workspace Gmail notifications dispatch records."
+    },
+    "/users/{userId}/data/appState": {
+      "schema": "AppState",
+      "description": "Workspace action items, decision history records, and tasks tracking documents."
+    }
+  }
+}

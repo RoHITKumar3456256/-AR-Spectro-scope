@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Rule 1)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Identifiers and formats validation rules (Phase 3)
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Authenticated Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprints
+    function isValidAnalysis(data) {
+      return data.meetingTitle is string
+        && data.meetingTitle.size() <= 300
+        && data.summary is string
+        && data.summary.size() <= 8000
+        && data.tasks is list
+        && data.decisions is list;
+    }
+
+    function isValidChat(data) {
+      return data.question is string
+        && data.question.size() <= 2000
+        && data.answer is string
+        && data.answer.size() <= 8000;
+    }
+
+    function isValidUserIntegration(data) {
+      return data.userId is string
+          && data.userId.size() <= 128
+          && data.userId == request.auth.uid
+          && data.integrations is map
+          && data.updatedAt == request.time;
+    }
+
+    function isValidGmailLog(data) {
+      return data.userId is string
+          && data.userId.size() <= 128
+          && data.userId == request.auth.uid
+          && data.logs is list
+          && data.logs.size() <= 500
+          && data.updatedAt == request.time;
+    }
+
+    function isValidAppState(data) {
+      return data.userId is string
+          && data.userId.size() <= 128
+          && data.userId == request.auth.uid
+          && data.decisionsHistory is list
+          && data.decisionsHistory.size() <= 500
+          && data.actionTaskItems is list
+          && data.actionTaskItems.size() <= 500
+          && data.dailyChecklist is list
+          && data.dailyChecklist.size() <= 500
+          && (!data.keys().hasAll(['dailyBlockers']) || (data.dailyBlockers is string && data.dailyBlockers.size() <= 1000))
+          && data.updatedAt == request.time;
+    }
+
+    // Match patterns for active collections
+    match /analyses/{analysisId} {
+      allow read: if true;
+      allow create: if isValidId(analysisId) && isValidAnalysis(request.resource.data);
+      allow update: if isValidId(analysisId) && isValidAnalysis(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /chats/{chatId} {
+      allow read: if true;
+      allow create: if isValidId(chatId) && isValidChat(request.resource.data);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // User-specific configuration and application state (PII & Subcollection isolation)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId) && isValidId(userId)
+          && incoming().userId == userId
+          && incoming().userId.size() <= 128;
+      allow update: if isOwner(userId) && isValidId(userId)
+          && incoming().userId == userId
+          && incoming().diff(existing()).affectedKeys().hasOnly(['userId']);
+      allow delete: if false;
+
+      // Integrations subcollection
+      match /config/integrations {
+        allow get: if isOwner(userId) && isValidId(userId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(userId)
+            && isValidUserIntegration(incoming())
+            && incoming().keys().hasAll(['userId', 'integrations', 'updatedAt'])
+            && incoming().keys().size() == 3;
+        allow update: if isOwner(userId) && isValidId(userId)
+            && isValidUserIntegration(incoming())
+            && incoming().userId == existing().userId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['integrations', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId);
+      }
+
+      // Gmail notification logs subcollection
+      match /config/gmailLogs {
+        allow get: if isOwner(userId) && isValidId(userId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(userId)
+            && isValidGmailLog(incoming())
+            && incoming().keys().hasAll(['userId', 'logs', 'updatedAt'])
+            && incoming().keys().size() == 3;
+        allow update: if isOwner(userId) && isValidId(userId)
+            && isValidGmailLog(incoming())
+            && incoming().userId == existing().userId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['logs', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId);
+      }
+
+      // Main application interactive lists and trackers subcollection
+      match /data/appState {
+        allow get: if isOwner(userId) && isValidId(userId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isOwner(userId) && isValidId(userId)
+            && isValidAppState(incoming())
+            && incoming().keys().hasAll(['userId', 'updatedAt']);
+        allow update: if isOwner(userId) && isValidId(userId)
+            && isValidAppState(incoming())
+            && incoming().userId == existing().userId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['decisionsHistory', 'actionTaskItems', 'dailyChecklist', 'dailyBlockers', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(userId);
+      }
+    }
+  }
+}
